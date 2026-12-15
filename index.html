@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christmas Gift Store</title>
+  <style>
+    body { font-family: Arial; margin: 0; background: #fff8f0; }
+    header { background: #b30000; color: white; text-align: center; padding: 20px; }
+    nav a { color: white; margin: 0 10px; text-decoration: none; }
+    .banner { background: #0b6623; color: white; text-align: center; padding: 40px 20px; }
+    .banner a { background: gold; color: black; padding: 12px 24px; text-decoration: none; }
+    h2.title { text-align: center; }
+    .products { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; padding: 15px; }
+    .card { background: white; width: 150px; padding: 15px; text-align: center; border-radius: 10px; box-shadow: 0 2px 6px #ccc; }
+    .card .icon { font-size: 50px; }
+    .card button { background: #b30000; color: white; border: none; padding: 8px 12px; border-radius: 5px; }
+    #cart { background: white; max-width: 400px; margin: 20px auto; padding: 15px; border-radius: 10px; }
+    #contact { text-align: center; padding: 20px; background: #0b6623; color: white; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Christmas Gift Store</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#cart">Cart (<span id="count">0</span>)</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="banner" id="home">
+    <h2>Make This Christmas Special</h2>
+    <p>Beautiful gifts for your loved ones</p>
+    <a href="#products">Shop Now</a>
+  </div>
+
+  <h2 class="title" id="products">Our Products</h2>
+  <div class="products" id="list"></div>
+
+  <div id="cart">
+    <h3>Your Cart</h3>
+    <ul id="items"></ul>
+    <p><b>Total: ₹<span id="total">0</span></b></p>
+    <button onclick="clearCart()">Clear Cart</button>
+  </div>
+
+  <div id="contact">
+    <h3>Contact Us</h3>
+    <p>Email: anushya262006@gmail.com</p>
+  </div>
+
+  <script>
+    var products = [
+      { name: "Gift Box", price: 299, icon: "🎁" },
+      { name: "Santa Cap", price: 99, icon: "🎅" },
+      { name: "Christmas Tree", price: 499, icon: "🎄" },
+      { name: "Plum Cake", price: 249, icon: "🍰" },
+      { name: "Candle Set", price: 199, icon: "🕯️" },
+      { name: "Teddy Bear", price: 349, icon: "🧸" }
+    ];
+    var cart = [];
+
+    function showProducts() {
+      var html = "";
+      for (var i = 0; i < products.length; i++) {
+        html += '<div class="card"><div class="icon">' + products[i].icon + '</div>' +
+                '<h4>' + products[i].name + '</h4><p>₹' + products[i].price + '</p>' +
+                '<button onclick="addToCart(' + i + ')">Add to cart</button></div>';
+      }
+      document.getElementById("list").innerHTML = html;
+    }
+
+    function addToCart(i) {
+      cart.push(products[i]);
+      showCart();
+    }
+
+    function showCart() {
+      var html = "", total = 0;
+      for (var i = 0; i < cart.length; i++) {
+        html += "<li>" + cart[i].name + " - ₹" + cart[i].price + "</li>";
+        total += cart[i].price;
+      }
+      document.getElementById("items").innerHTML = html;
+      document.getElementById("total").innerText = total;
+      document.getElementById("count").innerText = cart.length;
+    }
+
+    function clearCart() {
+      cart = [];
+      showCart();
+    }
+
+    showProducts();
+  </script>
+</body>
+</html>
